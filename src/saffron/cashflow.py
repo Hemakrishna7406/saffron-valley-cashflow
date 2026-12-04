@@ -105,11 +105,17 @@ def vendor_priority(
                  + 40  × (criticality − 1)          # operational risk
                  + 100 × discount_rate              # cash value of paying early
 
-    Days overdue dominates, because a late payment to a critical supplier costs
-    more than a 2% discount is worth. Criticality is a step, not a slope: a
-    level-3 vendor (stops production) outranks any amount of discount on a
-    level-1 vendor. Discount is expressed as a rate so a ₹10,000 bill with a 2%
-    discount does not outrank a ₹1,00,000 overdue bill by sheer size.
+    Read the weights literally, because they are a policy choice:
+
+    * Among suppliers of the same criticality, days overdue decides everything.
+    * A level-3 supplier (stops production) carries +80, so it outranks roughly
+      80 days of lateness on a level-1 supplier. That is deliberate: a halted
+      production line costs more than a slow-paying customer relationship.
+    * A 2% discount carries +2, i.e. it is worth about two days of lateness. It
+      is a tie-breaker, not a reason to pay early, because 2% of one bill is
+      small next to the risk of annoying a critical supplier.
+    * Discount is a *rate*, so a small discounted bill cannot outrank a large
+      overdue one by sheer size.
     """
     days_overdue = (as_of - bill.due_date).days
     discount_value = 0.0

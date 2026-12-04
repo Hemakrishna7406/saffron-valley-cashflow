@@ -10,7 +10,7 @@ pip install -e ".[dev]"
 python scripts/gen_data.py
 saffron --data data --out out --cash 400000
 pytest -q
-open out/dashboard.html
+open sample_output/dashboard.html
 ```
 
 ---
@@ -24,7 +24,7 @@ Vaibhav's note said three things, and they are the actual evaluation criteria:
 | *"Work out what she needs"* | Meera describes three problems; the memo separates them, because **(2) is a consequence of (1)** and **(3) isn't a data problem at all**. Reading them as one problem is the easy mistake. |
 | *"Ask her for whatever you are missing"* | [`MEMO.md`](MEMO.md) — six questions, each with the design decision it unlocks. |
 | *"Then build it"* | The pipeline below, running end to end. |
-| *"Stop living in spreadsheets"* | [`out/dashboard.html`](out/dashboard.html) — one self-contained page, no Excel. |
+| *"Stop living in spreadsheets"* | [`sample_output/dashboard.html`](sample_output/dashboard.html) — one self-contained page, no Excel. |
 | *"Use AI as much as you like. Just tell us how."* | [Below](#how-i-used-ai). |
 | *"Plan on 3 to 4 hours"* | Scope note at the bottom — what I deliberately did **not** build. |
 
@@ -72,11 +72,25 @@ priority = 1.0 × days_overdue
          + 100 × discount_rate
 ```
 
-Pay highest priority first until the cash runs out; no partial payments. Days overdue dominates,
-criticality is a step rather than a slope (a supplier who stops production outranks any 2%
-discount), and discount is a *rate* so a small discounted bill cannot outrank a large overdue
-one by size. Every bill is reported, paid or not, with its reason — a run that silently drops a
-bill is how payables get lost.
+Pay highest priority first until the cash runs out; no partial payments. The weights are a
+policy choice, so read them literally:
+
+- Among suppliers of the **same criticality**, days overdue decides everything.
+- A **level-3** supplier (stops production) carries **+80**, so it outranks roughly 80 days of
+  lateness on a level-1 supplier. Deliberate — a halted line costs more than a slow payer.
+- A **2% discount** carries **+2**, about two days of lateness. A tie-breaker, not a reason to
+  pay early.
+- Discount is a *rate*, so a small discounted bill cannot outrank a large overdue one by size.
+
+Every bill is reported, paid or not, with its reason — a run that silently drops a bill is how
+payables get lost.
+
+## What it looks like
+
+![The dashboard](docs/dashboard.png)
+
+`sample_output/dashboard.html` is a real output — open it in a browser, it has no external
+assets and works offline.
 
 ## Results
 
@@ -99,6 +113,7 @@ from her Tally export and her actual HDFC/ICICI files, and the first week's exce
 the honest measurement.
 
 ## How I used AI
+_(also in [`AI_USAGE.md`](AI_USAGE.md), because it was asked for explicitly)_
 
 Asked directly, so directly:
 

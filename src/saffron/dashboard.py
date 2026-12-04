@@ -14,6 +14,15 @@ def _money(x: float) -> str:
     return f"₹{x:,.0f}"
 
 
+def _due_label(days_overdue: int) -> str:
+    """A negative number is not how a person reads 'not yet due'."""
+    if days_overdue > 0:
+        return f"{days_overdue}d late"
+    if days_overdue == 0:
+        return "due today"
+    return f"in {abs(days_overdue)}d"
+
+
 def render(
     *,
     as_of: date,
@@ -43,9 +52,9 @@ def render(
 
     pay_rows = "".join(
         f"<tr class='{'pay' if p['pay'] else 'hold'}'>"
-        f"<td>{'✅' if p['pay'] else '—'}</td>"
+        f"<td><span class='dot {'dot-pay' if p['pay'] else 'dot-hold'}'></span></td>"
         f"<td>{html.escape(p['vendor'])}</td><td class='num'>{_money(p['amount'])}</td>"
-        f"<td class='num'>{p['days_overdue']}d</td><td class='num'>{_money(p['discount_value'])}</td>"
+        f"<td class='num'>{_due_label(p['days_overdue'])}</td><td class='num'>{_money(p['discount_value'])}</td>"
         f"<td>{html.escape(p['reason'])}</td></tr>"
         for p in payables
     )
@@ -88,7 +97,9 @@ def render(
   tr:last-child td{{border-bottom:none}}
   .num{{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}}
   .strong{{font-weight:650}}
-  .pay td:first-child{{color:var(--ok)}}
+  .dot{{display:inline-block;width:9px;height:9px;border-radius:50%}}
+  .dot-pay{{background:var(--ok)}}
+  .dot-hold{{background:#c9ced6}}
   .hold{{opacity:.55}}
   .empty{{color:var(--muted);font-style:italic;text-align:center;padding:18px}}
   footer{{margin-top:40px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}}
