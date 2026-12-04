@@ -1,47 +1,46 @@
 # Saffron Valley Foods — cash-flow system
 
-A working answer to Meera Iyer's brief, for the Deztrox AI Forward Deployed Engineer take-home.
+Answer to Meera Iyer's brief (Deztrox AI, FDE take-home).
 
-Meera asked for two things and described them as one problem. They are not the same problem,
-and separating them is most of the value here:
-
-1. **"Nobody can tell which invoice each payment is for."** — a *reconciliation* problem.
-   Customer money lands in two banks with free-text narrations, and someone has to decide
-   which invoice each credit settles.
-2. **"Every Friday we pay vendors by hand and there's no rule for who gets paid first."** —
-   a *policy* problem. Not a data problem at all. It needs a rule a CFO can defend in a board
-   meeting, not a dashboard.
+**→ The note I'd actually send her: [`MEMO.md`](MEMO.md)** — she asked for "what you need from
+me and what you plan to build first", and that document answers both.
 
 ```bash
 pip install -e ".[dev]"
-python scripts/gen_data.py                 # synthetic statements with a ground-truth file
+python scripts/gen_data.py
 saffron --data data --out out --cash 400000
-pytest -q                                  # 15 tests
+pytest -q
+open out/dashboard.html
 ```
-
-Output: `out/report.md` (the one page Meera reads), plus `reconciliation.csv`,
-`exceptions.csv`, `aging.csv`, `payables.csv`.
 
 ---
 
-## What I understood, and what I'd still ask her
+## The brief, and how this answers it
 
-The brief says to ask for what's missing before building. These are the questions I would
-put to Meera, each one because it **changes the build**, not because it is polite:
+Vaibhav's note said three things, and they are the actual evaluation criteria:
 
-| # | Question | Why it changes the design |
-|---|---|---|
-| 1 | **Do customers ever quote an invoice number in the narration, or is it always free text?** | If refs are reliable, matching is a lookup. If not, it is inference — and inference needs a confidence threshold and a human review queue. This is the single biggest fork. |
-| 2 | **When a customer short-pays by ₹2,000 "for damages", do we treat the invoice as settled or keep chasing?** | Determines whether tolerance is a matching rule or a write-off policy. I default to matching within 2% and flagging the shortfall, but this is her call, not mine. |
-| 3 | **Is one payment ever for several invoices?** | Lump sums need a subset-sum search, which is a materially different matcher. |
-| 4 | **How many bank accounts, and will they grow?** | Two today. The parsers are pluggable, but if it is about to be five, the ingestion layer should be a config, not code. |
-| 5 | **When we can't pay every vendor, what actually happens — does a late payment cost us money, or cost us supply?** | This decides the priority rule. If it is contractual penalties, the rule is financial. If it is supply risk, criticality dominates. I assumed both matter and let criticality outrank discounts. |
-| 6 | **What does "trust the receivables number" mean to her — board accuracy, or week-to-week movement?** | If it is board accuracy, every unmatched rupee must be resolved before the pack is signed. If it is weekly movement, a 3-day-old exception queue is fine. |
+| What was asked | Where it's answered |
+|---|---|
+| *"Work out what she needs"* | Meera describes three problems; the memo separates them, because **(2) is a consequence of (1)** and **(3) isn't a data problem at all**. Reading them as one problem is the easy mistake. |
+| *"Ask her for whatever you are missing"* | [`MEMO.md`](MEMO.md) — six questions, each with the design decision it unlocks. |
+| *"Then build it"* | The pipeline below, running end to end. |
+| *"Stop living in spreadsheets"* | [`out/dashboard.html`](out/dashboard.html) — one self-contained page, no Excel. |
+| *"Use AI as much as you like. Just tell us how."* | [Below](#how-i-used-ai). |
+| *"Plan on 3 to 4 hours"* | Scope note at the bottom — what I deliberately did **not** build. |
 
-I built against a defensible default for each. Every one of them is a config value, not a
-hard-coded assumption.
+### What she needs, in her language
 
-## What the system does
+She named three things. They are not the same problem:
+
+1. **"Nobody can tell me which invoice each payment pays."** → reconciliation. Two banks, free-text
+   narrations, no reliable key.
+2. **"I don't trust the number for what customers owe."** → a *consequence* of (1). If payments
+   are unmatched, receivables is a guess. This is why the matching threshold matters more than
+   the dashboard: a wrong match silently corrupts the board number.
+3. **"We pay vendors by hand, no rule for who first."** → not a data problem. A missing policy.
+   It needs a written rule a CFO can defend, not a better spreadsheet.
+
+## What it does
 
 ```
 bank statements (HDFC + ICICI) ─┐
@@ -51,10 +50,7 @@ customer master ────────────────┘             
 vendor bills + cash available ──▶ payables rule ─▶ Friday payment run, in priority order
 ```
 
-### Reconciliation is a ladder, and it refuses to guess
-
-Cheap certain rules first, weaker evidence later, and **nothing is posted below 0.85
-confidence** — it goes to an exception queue instead:
+### Reconciliation is a ladder that refuses to guess
 
 | Step | Evidence | Confidence |
 |---|---|---|
@@ -64,10 +60,9 @@ confidence** — it goes to an exception queue instead:
 | 4 | One payment covering several invoices from one customer | 0.90 |
 | 5 | Nothing convincing → **exception queue** | — |
 
-The threshold is the important design decision. A system that auto-posts a wrong match is
-worse than one that posts nothing: an unmatched payment is visible and someone fixes it, but
-a **wrongly matched payment silently corrupts the receivables figure** — the exact number
-Meera is about to show her board.
+Nothing is posted below **0.85**. An unmatched payment is visible and someone fixes it; a
+wrongly matched payment is silent and corrupts the receivables figure. Given Meera is showing
+that number to a board, silent corruption is the worse failure.
 
 ### Payables get a rule she can argue with
 
@@ -77,77 +72,91 @@ priority = 1.0 × days_overdue
          + 100 × discount_rate
 ```
 
-Pay highest priority first until the cash runs out; no partial payments. Days overdue
-dominates, criticality is a step rather than a slope (a supplier who stops production
-outranks any 2% discount), and discount is a *rate* so a small discounted bill cannot
-outrank a large overdue one by sheer size.
-
-Every bill is reported, paid or not, with the reason. A payment run that silently drops a
+Pay highest priority first until the cash runs out; no partial payments. Days overdue dominates,
+criticality is a step rather than a slope (a supplier who stops production outranks any 2%
+discount), and discount is a *rate* so a small discounted bill cannot outrank a large overdue
+one by size. Every bill is reported, paid or not, with its reason — a run that silently drops a
 bill is how payables get lost.
 
 ## Results
 
-Against the synthetic dataset (41 invoices, 28 bank transactions, 13 vendor bills):
+Against the synthetic fixture (41 invoices, 28 bank transactions, 13 vendor bills):
 
 ```
 accuracy vs ground truth: 100.0% (28/28, wrong=0, missed=0)
 receivables ₹388,502 · DSO 39.1d · paying 9 of 13 bills
 ```
 
-- **0 wrong matches.** The two items it refused were a genuine customer advance and a bank
-  interest credit — both correctly sent to the exception queue rather than posted as income.
-- AR aging is bucketed 0-30 / 31-60 / 61-90 / 90+, per customer.
-- The Friday run pays 9 of 13 bills within ₹4,00,000, each with a stated reason.
+- **0 wrong matches.** The two it refused were a genuine customer advance and a bank interest
+  credit — both correctly queued rather than posted as income.
+- Aging bucketed 0-30 / 31-60 / 61-90 / 90+, per customer.
+- Friday run commits ₹3,91,555 of ₹4,00,000, each line with a stated reason.
 
-**Read that 100% with suspicion — I wrote the data generator and the matcher.** A perfect
-score on synthetic data proves the matcher handles the cases I thought to generate; it says
-nothing about Meera's real statements, which will contain formats I have not imagined. The
-number that matters will come from running it against her actual Tally export and her actual
-HDFC/ICICI files, and the first week's exception queue will be the real measurement.
+**Read the 100% with suspicion — I wrote both the generator and the matcher.** A perfect score
+on synthetic data proves it handles the cases I thought to generate. It says nothing about
+Meera's real statements, which will contain formats I haven't imagined. The real number comes
+from her Tally export and her actual HDFC/ICICI files, and the first week's exception queue is
+the honest measurement.
+
+## How I used AI
+
+Asked directly, so directly:
+
+- **Used it for:** scaffolding the two bank parsers and the pandas/SQL boilerplate; generating
+  adversarial fixtures (lump-sum payments, short payments, an advance with no invoice, an
+  interest credit); drafting this README and the memo from my notes; reviewing the code for
+  edge cases I'd missed.
+- **Did not use it for:** the priority rule and the confidence threshold. Those are judgement
+  calls about what a CFO can defend in a board meeting, and they needed deciding, not
+  generating.
+- **Where it failed, and why that's the interesting part:** the first version of the
+  early-payment discount rule was inverted — it granted a discount on a bill that was 60 days
+  overdue, which would have told Meera to pay the wrong supplier first. It looked plausible.
+  A test I could check by hand caught it. That's the argument for writing a business rule down
+  as a formula and testing it against cases you can reason about, rather than accepting an
+  implementation because it reads well.
+- **What I checked myself:** every number in this README and the memo, by re-deriving it from
+  the CSVs.
+
+## Scope — what I deliberately did not build
+
+The brief said 3–4 hours. It is very easy to over-build this and miss the point, so:
+
+**In:** ingestion for two real bank formats, the matching ladder, the confidence threshold and
+exception queue, AR aging and DSO, the vendor priority rule with a cash constraint, a
+one-page dashboard, 15 tests, a measured accuracy figure.
+
+**Out, on purpose:**
+
+- **No web app / login.** A single HTML file covers "stop living in spreadsheets" for a team of
+  two or three. A server is a maintenance liability I'd add only if more people touch it.
+- **No Tally write-back.** This reads an export and never posts into the books. A wrong
+  auto-post is far more expensive than a manual step.
+- **No TDS/GST handling.** Real Indian receivables include TDS deductions that look exactly
+  like short payments. Question 2 in the memo is really about this — I default to matching
+  within 2% and flagging the shortfall rather than guessing her policy.
+- **No UI for the exception queue.** It's a CSV. That's the first thing I'd build in week 2.
 
 ## Honest limitations
 
-- **Synthetic data only.** I do not have Meera's statements, so the two bank parsers are
-  built to realistic layouts but not to *her* layouts. They will need a session against her
-  real exports — expect the column names to differ.
-- **No UI.** The exception queue is a CSV. For a team of two or three that is genuinely
-  enough; a review screen is the obvious next step if more people touch it.
-- **No Tally write-back.** This reads an export; it does not post back. That is deliberate —
-  a wrong auto-post into the books is far more expensive than a manual step.
-- **Single currency, no GST/TDS handling.** Real Indian receivables involve TDS deductions
-  that look like short payments. Question 2 above is really about that.
-- **Reconciliation is order-dependent** for lump sums: a payment is matched against balances
-  *at the time it is processed*. Processing in date order is correct for bank credits, but
-  if back-dated entries arrive later, a re-run is needed.
-
-## If this were my project
-
-**Week 1** — sit with her team and reconcile one month by hand, side by side with the tool,
-and count where it disagrees. That is the only honest way to set the confidence threshold.
-**Week 2** — ship the exception queue as a simple review screen, because a human must resolve
-~5–10% of payments and the tool should make that a two-minute job.
-**Week 3** — schedule it: nightly ingest, Friday morning payment run, exceptions emailed to
-whoever owns AR.
-
-## On using AI
-
-I used AI assistance throughout, as invited. It was most useful for scaffolding the bank
-parsers and generating the awkward test fixtures; it was least useful for the priority rule,
-where the first version I got had the discount-window condition inverted — it counted an
-early-payment discount on a bill that was 60 days overdue, which would have told Meera to pay
-the wrong supplier first. The test caught it. That is the argument for writing the rule down
-as a formula and testing it against cases you can check by hand, rather than accepting a
-plausible-looking implementation.
+- **Synthetic data only.** The parsers target realistic layouts, not *her* layouts. Expect
+  column names to differ; the first session against real exports is where that gets fixed.
+- **Reconciliation is order-dependent for lump sums** — matched against balances at the time of
+  processing. Date order is right for bank credits, but back-dated entries need a re-run.
+- **A single DSO definition**, stated as a formula, because a DSO without its basis is a number
+  people argue about.
 
 ## Layout
 
 ```
+MEMO.md                the client-facing note: what I need, what I'd build first
 src/saffron/
-  models.py      domain objects (invoice, bank txn, vendor bill, allocation)
-  ingest.py      two bank formats + Tally export -> one normalised shape
-  reconcile.py   the matching ladder and the confidence threshold
-  cashflow.py    AR aging, DSO, vendor priority rule, payment plan
-  cli.py         runs the pipeline, writes the board pack
-scripts/gen_data.py   synthetic statements + ground truth
-tests/test_core.py    15 tests, one per behaviour that matters
+  models.py            domain objects
+  ingest.py            two bank formats + Tally export -> one normalised shape
+  reconcile.py         the matching ladder and the confidence threshold
+  cashflow.py          AR aging, DSO, vendor priority rule, payment plan
+  dashboard.py         one self-contained HTML page
+  cli.py               runs the pipeline, writes the board pack
+scripts/gen_data.py    synthetic statements + ground truth
+tests/test_core.py     15 tests, one per behaviour that matters
 ```

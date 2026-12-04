@@ -16,7 +16,7 @@ import csv
 from datetime import date
 from pathlib import Path
 
-from . import cashflow, ingest
+from . import cashflow, dashboard, ingest
 from .models import Allocation
 from .reconcile import Reconciler
 
@@ -169,6 +169,28 @@ def main(argv: list[str] | None = None) -> int:
 
     (out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+    # one self-contained page: Meera asked to stop living in spreadsheets, so a CSV
+    # dump is not an acceptable answer on its own.
+    (out / "dashboard.html").write_text(
+        dashboard.render(
+            as_of=as_of,
+            total_ar=total_ar,
+            open_count=len(open_inv),
+            dso_days=days,
+            exceptions=[{"txn_id": t.txn_id, "bank": t.bank,
+                         "value_date": t.value_date.isoformat(), "amount": t.amount,
+                         "narration": t.narration} for t in rec.exceptions],
+            aging_rows=[{"customer": c, **r} for c, r in
+                        sorted(aging.items(), key=lambda kv: -kv[1].get("total", 0))],
+            payables=[{"vendor": d.vendor_name, "amount": d.bill.amount,
+                       "days_overdue": d.days_overdue, "discount_value": d.discount_value,
+                       "pay": d.pay, "reason": d.reason} for d in decisions],
+            accuracy=acc,
+            cash_available=args.cash,
+        ),
+        encoding="utf-8",
+    )
+
     print(f"matched {len(rec.allocations)} allocations across {len(rec.per_txn)} payments; "
           f"{len(rec.exceptions)} exceptions")
     if acc:
@@ -176,6 +198,7 @@ def main(argv: list[str] | None = None) -> int:
               f"({acc['correct']}/{acc['total']}, wrong={acc['wrong']}, missed={acc['missed']})")
     print(f"receivables ₹{total_ar:,.0f} · DSO {days}d · paying {len(to_pay)} of {len(decisions)} bills")
     print(f"report -> {out/'report.md'}")
+    print(f"dashboard -> {out/'dashboard.html'}")
     return 0
 
 
