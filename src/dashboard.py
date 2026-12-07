@@ -26,7 +26,7 @@ CSS = """
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
 color:var(--ink);background:var(--bg)}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+.wrap{max-width:1260px;margin:0 auto;padding:28px 20px 64px}
 h1{font-size:26px;margin:0 0 4px}
 h2{font-size:17px;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .sub{color:var(--mute);font-size:13.5px;margin-bottom:22px}
@@ -42,6 +42,11 @@ white-space:nowrap}
 td{padding:9px 11px;border-bottom:1px solid #eef1f5;vertical-align:top}
 tr:last-child td{border-bottom:none}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nowrap{white-space:nowrap}
+.tbl{overflow-x:auto}
+.tbl table{table-layout:fixed;width:100%;min-width:1040px}
+.tbl td,.tbl th{overflow-wrap:anywhere;height:1px;padding-top:9px;padding-bottom:9px}
+
 .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600}
 .t-stop{background:#fdeceb;color:var(--bad)}
 .t-hold{background:#fff4e5;color:var(--warn)}
@@ -68,22 +73,24 @@ def render(*, as_of, total_ar, n_open, dso_now, dso_target, collect_needed, nov_
            ageing, matches, exceptions, credits, ignored, payments, risk, cash_after):
     e = html.escape
     age_rows = "".join(_row([
-        r["invoice"], str(r["date"]), e(r["party"]),
-        (m(r["amount"]), "num"), r["credit_days"], str(r["due"]),
+        (r["invoice"], "nowrap"), (r["date"].strftime("%d %b %Y"), "nowrap"), e(r["party"]),
+        (m(r["amount"]), "num"), (str(r["credit_days"]), "nowrap"),
+        (r["due"].strftime("%d %b %Y"), "nowrap"),
         (f"{r['overdue']}d" if r["overdue"] > 0 else "not due", "num"),
-        r["bucket"],
+        (r["bucket"], "nowrap"),
     ]) for r in ageing)
 
     pay_rows = "".join(_row([
-        r["bill"], e(r["vendor"]), e(r["vendor_invoice"]), str(r["bill_date"]),
+        (r["bill"], "nowrap"), e(r["vendor"]), (e(r["vendor_invoice"]), "nowrap"),
+        (r["bill_date"].strftime("%d %b"), "nowrap"),
         (m(r["amount"]), "num"), (m(r["payable"]), "num"),
-        f"<span class='tag {_paycls(r['decision'])}'>{e(r['decision'])}</span>",
-        e(r["reason"]),
+        (f"<span class='tag {_paycls(r['decision'])}'>{e(r['decision'])}</span>", "nowrap"),
+        (e(r["reason"]), "wrap"),
     ]) for r in payments)
 
     risk_rows = "".join(_row([
         e(r["customer"]), (m(r["exposure"]), "num"), (m(r["overdue"]), "num"),
-        f"{r['worst_days']}d",
+        (f"{r['worst_days']}d", "nowrap"),
         f"<span class='tag {_riskcls(r['verdict'])}'>{e(r['verdict'])}</span>",
         e(r["why"]),
     ]) for r in risk)
@@ -131,9 +138,13 @@ and one carries a third of the receivables. Those need opposite responses.</div>
 <th>Worst</th><th>Call</th><th>Why</th></tr></thead><tbody>{risk_rows}</tbody></table>
 
 <h2>Friday's payment run</h2>
-<table><thead><tr><th>Bill</th><th>Vendor</th><th>Vendor inv.</th><th>Date</th>
+<div class="tbl"><table>
+<colgroup><col style="width:7%"><col style="width:14%"><col style="width:10%">
+<col style="width:7%"><col style="width:10%"><col style="width:10%">
+<col style="width:12%"><col style="width:30%"></colgroup>
+<thead><tr><th>Bill</th><th>Vendor</th><th>Vendor inv.</th><th>Date</th>
 <th class="num">Bill</th><th class="num">Payable</th><th>Decision</th><th>Reason</th></tr></thead>
-<tbody>{pay_rows}</tbody></table>
+<tbody>{pay_rows}</tbody></table></div>
 
 <h2>Exceptions — nothing posted without evidence</h2>
 <table><thead><tr><th>Ref</th><th>Date</th><th>Bank</th><th class="num">Amount</th>
@@ -153,7 +164,7 @@ This page is a report. It cannot move money, post a voucher or change Tally.
 
 
 def _paycls(d):
-    return {"PAY": "t-pay", "PAY — VERIFY FIRST": "t-ver", "HOLD": "t-no",
+    return {"PAY": "t-pay", "VERIFY FIRST": "t-ver", "HOLD": "t-no",
             "REJECT": "t-no", "ALREADY PAID": "t-no", "DEFER": "t-hold"}.get(d, "t-no")
 
 

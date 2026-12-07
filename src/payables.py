@@ -54,13 +54,13 @@ def build(vendors, bills):
         if no in ALREADY_PAID:
             ref, when, amt = ALREADY_PAID[no]
             decision, payable = "ALREADY PAID", 0.0
-            reason = f"settled {when} in the bank statement ({ref}, Rs {amt:,.0f})"
+            reason = f"settled {when} ({ref})"
         elif vendor_inv in seen_invoice:
             decision, payable = "REJECT", 0.0
             reason = f"duplicate of {seen_invoice[vendor_inv]} — same vendor invoice {vendor_inv}, same date, same amount"
         elif not approved_by:
             decision, payable = "HOLD", 0.0
-            reason = "no approver recorded — Meera asked for approved bills only"
+            reason = "no approver recorded — not an approved bill"
         elif grn and "of" in grn:
             # GRN 5120: 46 of 50 bags received -> pay only for what arrived
             try:
@@ -69,8 +69,7 @@ def build(vendors, bills):
                 got, of = nums[0], nums[1]
                 short = amount * (of - got) / of
                 payable = round(amount - short, 2)
-                reason = (f"short supply: {got} of {of} received, Rs {short:,.0f} withheld "
-                          f"until the balance arrives")
+                reason = f"short supply: {got} of {of} bags, ₹{short:,.0f} withheld"
             except Exception:
                 pass
         else:
@@ -99,11 +98,10 @@ def build(vendors, bills):
         # The Sharma bank-detail change is the one thing that must not be automated.
         changed = (v.get("Bank Details Changed On") or "").strip()
         if changed and decision == "PAY":
-            decision = "PAY — VERIFY FIRST"
-            reason = (f"bank details changed {changed} on a request from "
-                      f"'{v['Change Requested Via']}', which is a lookalike of the real "
-                      f"domain ({v['Accounts Email']}). Pay only to the account already on "
-                      f"file until the new details are confirmed by phone with a known number.")
+            decision = "VERIFY FIRST"
+            reason = (f"bank details changed {changed} from a lookalike domain "
+                      f"(sharmapackagng.in, not sharmapackaging.in) — verify by phone "
+                      f"before changing the account")
 
         rows.append(dict(bill=no, vendor=vname, vendor_invoice=vendor_inv, bill_date=bill_date,
                          amount=amount, payable=payable, discount=discount, msme=msme,
