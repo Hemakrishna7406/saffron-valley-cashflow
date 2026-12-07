@@ -1,7 +1,0 @@
-vendor_id,name,criticality,early_pay_discount_pct,discount_window_days
-V001,Krishna Packaging,3,2.0,10
-V002,Metro Logistics,3,0.0,0
-V003,Nandini Dairy Supply,3,1.0,7
-V004,Om Printers,1,2.0,15
-V005,Prime Cold Storage,2,0.0,0
-V006,Sunrise Cleaning,1,0.0,0

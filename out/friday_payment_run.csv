@@ -1,0 +1,11 @@
+bill_no,vendor,vendor_invoice,bill_date,bill_amount,payable,discount,net_cash,msme,due_date,days_overdue,decision,reason
+B-503,Nashik Spice Mills,NSM/2210,2026-10-16,286000.00,0.00,0.00,0.00,Yes (per Meera),2026-11-15,26,ALREADY PAID,"settled 15/11/2026 in the bank statement (NSB-D014, Rs 286,000)"
+B-506,Sharma Packaging,SP/7802,2026-10-12,164000.00,164000.00,0.00,164000.00,Yes (per Meera),2026-11-26,15,PAY — VERIFY FIRST,"bank details changed 2026-11-24 on a request from 'Email from accounts@sharma-packagng.in (old A/c ending 4410)', which is a lookalike of the real domain (accounts@sharmapackaging.in). Pay only to the account already on file until the new details are confirmed by phone with a known number."
+B-508,Deccan Logistics,DL/1187,2026-10-29,42500.00,42500.00,0.00,42500.00,No,2026-11-28,13,PAY,
+B-509,Deccan Logistics,DL/1187,2026-10-29,42500.00,0.00,0.00,0.00,No,2026-11-28,13,REJECT,"duplicate of B-508 — same vendor invoice DL/1187, same date, same amount"
+B-510,Bharat Cartons Ltd,BC/3301,2026-10-30,126000.00,0.00,0.00,0.00,No,2026-12-29,-18,HOLD,no approver recorded — Meera asked for approved bills only
+B-511,Nashik Spice Mills,NSM/2291,2026-11-02,318000.00,318000.00,0.00,318000.00,Yes (per Meera),2026-12-02,9,PAY,"MSME, 9d past the 45-day statutory limit"
+B-512,Kisan Agro Oils Ltd,KAO/541,2026-11-05,190000.00,0.00,0.00,0.00,No,2026-12-05,6,ALREADY PAID,"settled 28/11/2026 in the bank statement (NSB-D029, Rs 190,000)"
+B-513,Rathi Chillies Traders,RCT/88,2026-11-10,75000.00,69000.00,0.00,69000.00,Yes (Micro),2026-11-25,16,PAY,"short supply: 46 of 50 received, Rs 6,000 withheld until the balance arrives; MSME, 16d past the 45-day statutory limit"
+B-514,Sharma Packaging,SP/7841,2026-11-06,98000.00,98000.00,0.00,98000.00,Yes (per Meera),2026-12-21,-10,PAY — VERIFY FIRST,"bank details changed 2026-11-24 on a request from 'Email from accounts@sharma-packagng.in (old A/c ending 4410)', which is a lookalike of the real domain (accounts@sharmapackaging.in). Pay only to the account already on file until the new details are confirmed by phone with a known number."
+B-515,Kisan Agro Oils Ltd,KAO/556,2026-11-25,240000.00,240000.00,0.00,240000.00,No,2026-12-25,-14,PAY,2% discount window closed 2026-12-05 — lost to approval lag

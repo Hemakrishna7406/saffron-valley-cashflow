@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saffron Valley — cash position at 2026-11-30</title><style>
+:root{--ink:#12181f;--mute:#66707c;--line:#e3e7ec;--bg:#fbfcfd;--card:#fff;
+--good:#0f7b4f;--warn:#a35b00;--bad:#b3261e;--accent:#1a4d8f}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+color:var(--ink);background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:17px;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sub{color:var(--mute);font-size:13.5px;margin-bottom:22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card .k{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.card .v{font-size:23px;font-weight:650;margin-top:4px}
+.card .n{font-size:12.5px;color:var(--mute);margin-top:3px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+border-radius:10px;overflow:hidden;font-size:13.5px}
+th{text-align:left;background:#f4f6f9;font-weight:600;padding:9px 11px;border-bottom:1px solid var(--line);
+white-space:nowrap}
+td{padding:9px 11px;border-bottom:1px solid #eef1f5;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600}
+.t-stop{background:#fdeceb;color:var(--bad)}
+.t-hold{background:#fff4e5;color:var(--warn)}
+.t-ok{background:#e9f6ef;color:var(--good)}
+.t-pay{background:#e9f6ef;color:var(--good)}
+.t-ver{background:#fff4e5;color:var(--warn)}
+.t-no{background:#f1f3f6;color:var(--mute)}
+.note{background:#fff8e6;border:1px solid #f0d9a8;border-left:4px solid var(--warn);
+border-radius:8px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+.bad{background:#fdeceb;border-color:#f3c4c0;border-left-color:var(--bad)}
+.muted{color:var(--mute)}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);
+color:var(--mute);font-size:12.5px}
+</style></head><body>
+<div class="wrap">
+<h1>Saffron Valley Foods — cash position</h1>
+<div class="sub">As of 2026-11-30 · built from Meera's Tally export, both bank statements and the
+four Nagpur branch invoices · <b>read-only</b></div>
+
+<div class="cards">
+  <div class="card"><div class="k">Receivables outstanding</div>
+    <div class="v">₹1,252,860</div><div class="n">13 open invoices</div></div>
+  <div class="card"><div class="k">DSO (November)</div>
+    <div class="v">32.0 days</div><div class="n">target 25.0 by 31 Dec</div></div>
+  <div class="card"><div class="k">To collect to hit target</div>
+    <div class="v">₹273,118</div><div class="n">on Nov sales of ₹1,175,690</div></div>
+  <div class="card"><div class="k">Cash after Friday's run</div>
+    <div class="v">₹1,191,251</div><div class="n">salary floor ₹10,00,000 held</div></div>
+</div>
+
+<div class="note bad"><b>Her team's ₹15.4 lakh is overstated by about ₹2.9 lakh.</b>
+The real figure is ₹1,252,860. The difference is November receipts that were never
+matched — a ₹1,40,000 lump sum covering three Konkan invoices, Metro paying net of an
+approved credit note, Om Sai paying one invoice in two parts — plus a duplicate
+INV-1027 row in the Tally export that inflated the register by ₹63,000.
+Separately, ₹21,000 owed by Wardha Kirana Stores was never in the books at all.</div>
+
+<h2>Who owes what</h2>
+<table><thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th class="num">Outstanding</th>
+<th>Credit days</th><th>Due</th><th class="num">Overdue</th><th>Bucket</th></tr></thead>
+<tbody><tr><td>INV-1002</td><td>2026-08-28</td><td>Metro FreshMart Retail Pvt Ltd</td><td class='num'>₹315,000</td><td>60</td><td>2026-10-27</td><td class='num'>34d</td><td>31-60</td></tr><tr><td>INV-1011</td><td>2026-09-25</td><td>Vidarbha Trading Co</td><td class='num'>₹23,100</td><td>30</td><td>2026-10-25</td><td class='num'>36d</td><td>31-60</td></tr><tr><td>INV-1027</td><td>2026-10-22</td><td>Nandi Foods Distribution</td><td class='num'>₹63,000</td><td>45</td><td>2026-12-06</td><td class='num'>not due</td><td>not due</td></tr><tr><td>INV-1029</td><td>2026-10-26</td><td>Shree Balaji Traders</td><td class='num'>₹52,500</td><td>30</td><td>2026-11-25</td><td class='num'>5d</td><td>1-30</td></tr><tr><td>INV-1030</td><td>2026-10-28</td><td>Patil &amp; Sons</td><td class='num'>₹31,500</td><td>30</td><td>2026-11-27</td><td class='num'>3d</td><td>1-30</td></tr><tr><td>INV-1031</td><td>2026-11-02</td><td>Metro FreshMart Retail Pvt Ltd</td><td class='num'>₹472,500</td><td>60</td><td>2027-01-01</td><td class='num'>not due</td><td>not due</td></tr><tr><td>INV-1035</td><td>2026-11-09</td><td>Ganesh Wholesale</td><td class='num'>₹53,760</td><td>30</td><td>2026-12-09</td><td class='num'>not due</td><td>not due</td></tr><tr><td>NGP-0090</td><td>2026-11-10</td><td>Wardha Kirana Stores</td><td class='num'>₹21,000</td><td>30</td><td>2026-12-10</td><td class='num'>not due</td><td>not due</td></tr><tr><td>INV-1040</td><td>2026-11-18</td><td>Vidarbha Trading Co</td><td class='num'>₹18,900</td><td>30</td><td>2026-12-18</td><td class='num'>not due</td><td>not due</td></tr><tr><td>INV-1041</td><td>2026-11-20</td><td>Kaveri Mart LLP</td><td class='num'>₹67,200</td><td>45</td><td>2027-01-04</td><td class='num'>not due</td><td>not due</td></tr><tr><td>INV-1043</td><td>2026-11-23</td><td>Nandi Foods Distribution</td><td class='num'>₹84,000</td><td>45</td><td>2027-01-07</td><td class='num'>not due</td><td>not due</td></tr><tr><td>INV-1045</td><td>2026-11-25</td><td>Om Sai Supermarkets</td><td class='num'>₹15,750</td><td>30</td><td>2026-12-25</td><td class='num'>not due</td><td>not due</td></tr><tr><td>INV-1046</td><td>2026-11-26</td><td>Shree Balaji Traders</td><td class='num'>₹34,650</td><td>30</td><td>2026-12-26</td><td class='num'>not due</td><td>not due</td></tr></tbody></table>
+
+<h2>Which distributors to stop supplying</h2>
+<div class="note">Sales says everyone is fine. One customer has already bounced a cheque,
+and one carries a third of the receivables. Those need opposite responses.</div>
+<table><thead><tr><th>Customer</th><th class="num">Exposure</th><th class="num">Overdue</th>
+<th>Worst</th><th>Call</th><th>Why</th></tr></thead><tbody><tr><td>Vidarbha Trading Co</td><td class='num'>₹42,000</td><td class='num'>₹23,100</td><td>36d</td><td><span class='tag t-stop'>STOP</span></td><td>cheque returned for insufficient funds, and Rs 23,100 is already 36 days overdue</td></tr><tr><td>Metro FreshMart Retail Pvt Ltd</td><td class='num'>₹787,500</td><td class='num'>₹315,000</td><td>34d</td><td><span class='tag t-hold'>HOLD NEW ORDERS</span></td><td>largest exposure at Rs 787,500; Rs 315,000 overdue 34d. Do not cut them off — escalate instead</td></tr><tr><td>Shree Balaji Traders</td><td class='num'>₹87,150</td><td class='num'>₹52,500</td><td>5d</td><td><span class='tag t-ok'>OK</span></td><td>within terms; Rs 52,500 just past due</td></tr><tr><td>Patil &amp; Sons</td><td class='num'>₹31,500</td><td class='num'>₹31,500</td><td>3d</td><td><span class='tag t-ok'>OK</span></td><td>within terms; Rs 31,500 just past due</td></tr><tr><td>Nandi Foods Distribution</td><td class='num'>₹147,000</td><td class='num'>₹0</td><td>0d</td><td><span class='tag t-ok'>OK</span></td><td>nothing overdue</td></tr><tr><td>Ganesh Wholesale</td><td class='num'>₹53,760</td><td class='num'>₹0</td><td>0d</td><td><span class='tag t-ok'>OK</span></td><td>nothing overdue</td></tr><tr><td>Wardha Kirana Stores</td><td class='num'>₹21,000</td><td class='num'>₹0</td><td>0d</td><td><span class='tag t-ok'>OK</span></td><td>nothing overdue</td></tr><tr><td>Kaveri Mart LLP</td><td class='num'>₹67,200</td><td class='num'>₹0</td><td>0d</td><td><span class='tag t-ok'>OK</span></td><td>nothing overdue</td></tr><tr><td>Om Sai Supermarkets</td><td class='num'>₹15,750</td><td class='num'>₹0</td><td>0d</td><td><span class='tag t-ok'>OK</span></td><td>nothing overdue</td></tr></tbody></table>
+
+<h2>Friday's payment run</h2>
+<table><thead><tr><th>Bill</th><th>Vendor</th><th>Vendor inv.</th><th>Date</th>
+<th class="num">Bill</th><th class="num">Payable</th><th>Decision</th><th>Reason</th></tr></thead>
+<tbody><tr><td>B-503</td><td>Nashik Spice Mills</td><td>NSM/2210</td><td>2026-10-16</td><td class='num'>₹286,000</td><td class='num'>₹0</td><td><span class='tag t-no'>ALREADY PAID</span></td><td>settled 15/11/2026 in the bank statement (NSB-D014, Rs 286,000)</td></tr><tr><td>B-506</td><td>Sharma Packaging</td><td>SP/7802</td><td>2026-10-12</td><td class='num'>₹164,000</td><td class='num'>₹164,000</td><td><span class='tag t-ver'>PAY — VERIFY FIRST</span></td><td>bank details changed 2026-11-24 on a request from &#x27;Email from accounts@sharma-packagng.in (old A/c ending 4410)&#x27;, which is a lookalike of the real domain (accounts@sharmapackaging.in). Pay only to the account already on file until the new details are confirmed by phone with a known number.</td></tr><tr><td>B-508</td><td>Deccan Logistics</td><td>DL/1187</td><td>2026-10-29</td><td class='num'>₹42,500</td><td class='num'>₹42,500</td><td><span class='tag t-pay'>PAY</span></td><td></td></tr><tr><td>B-509</td><td>Deccan Logistics</td><td>DL/1187</td><td>2026-10-29</td><td class='num'>₹42,500</td><td class='num'>₹0</td><td><span class='tag t-no'>REJECT</span></td><td>duplicate of B-508 — same vendor invoice DL/1187, same date, same amount</td></tr><tr><td>B-510</td><td>Bharat Cartons Ltd</td><td>BC/3301</td><td>2026-10-30</td><td class='num'>₹126,000</td><td class='num'>₹0</td><td><span class='tag t-no'>HOLD</span></td><td>no approver recorded — Meera asked for approved bills only</td></tr><tr><td>B-511</td><td>Nashik Spice Mills</td><td>NSM/2291</td><td>2026-11-02</td><td class='num'>₹318,000</td><td class='num'>₹318,000</td><td><span class='tag t-pay'>PAY</span></td><td>MSME, 9d past the 45-day statutory limit</td></tr><tr><td>B-512</td><td>Kisan Agro Oils Ltd</td><td>KAO/541</td><td>2026-11-05</td><td class='num'>₹190,000</td><td class='num'>₹0</td><td><span class='tag t-no'>ALREADY PAID</span></td><td>settled 28/11/2026 in the bank statement (NSB-D029, Rs 190,000)</td></tr><tr><td>B-513</td><td>Rathi Chillies Traders</td><td>RCT/88</td><td>2026-11-10</td><td class='num'>₹75,000</td><td class='num'>₹69,000</td><td><span class='tag t-pay'>PAY</span></td><td>short supply: 46 of 50 received, Rs 6,000 withheld until the balance arrives; MSME, 16d past the 45-day statutory limit</td></tr><tr><td>B-514</td><td>Sharma Packaging</td><td>SP/7841</td><td>2026-11-06</td><td class='num'>₹98,000</td><td class='num'>₹98,000</td><td><span class='tag t-ver'>PAY — VERIFY FIRST</span></td><td>bank details changed 2026-11-24 on a request from &#x27;Email from accounts@sharma-packagng.in (old A/c ending 4410)&#x27;, which is a lookalike of the real domain (accounts@sharmapackaging.in). Pay only to the account already on file until the new details are confirmed by phone with a known number.</td></tr><tr><td>B-515</td><td>Kisan Agro Oils Ltd</td><td>KAO/556</td><td>2026-11-25</td><td class='num'>₹240,000</td><td class='num'>₹240,000</td><td><span class='tag t-pay'>PAY</span></td><td>2% discount window closed 2026-12-05 — lost to approval lag</td></tr></tbody></table>
+
+<h2>Exceptions — nothing posted without evidence</h2>
+<table><thead><tr><th>Ref</th><th>Date</th><th>Bank</th><th class="num">Amount</th>
+<th>Narration</th></tr></thead><tbody><tr><td colspan=5 class=muted>none</td></tr></tbody></table>
+
+<h2>Credits and overpayments</h2>
+<table><thead><tr><th>Ref</th><th>Date</th><th class="num">Amount</th><th>Why</th></tr></thead>
+<tbody><tr><td>NSB-013</td><td>2026-11-20</td><td class='num'>₹73,500</td><td>INV-1012 already settled — duplicate payment</td></tr></tbody></table>
+
+<footer>
+23 collections matched · 0 exceptions · 1 credits ·
+12 bank lines correctly excluded (interest, GST refund, internal sweeps, cheque return,
+supplier payments).<br>
+This page is a report. It cannot move money, post a voucher or change Tally.
+</footer>
+</div></body></html>

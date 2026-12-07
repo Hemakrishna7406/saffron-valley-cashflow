@@ -1,0 +1,37 @@
+txn_ref,date,bank,narration,amount,invoice_no,allocated,method,confidence,status,note
+NSB-001,2026-11-02,Northstar,NEFT CR-SRI BALAJI TRADERS PVT LTD-INV1004,89250.00,INV-1004,89250.00,"exact amount, single open invoice",0.92,matched,
+NSB-002,2026-11-03,Northstar,NEFT CR-NANDI FOODS DISTRIBUTION-INV 1009,126000.00,INV-1009,126000.00,invoice ref in narration,0.99,matched,
+NSB-003,2026-11-05,Northstar,NEFT CR-GODAVARI AGENCIES-INV-1018,82320.00,INV-1018,82320.00,invoice ref in narration,0.99,matched,
+NSB-004,2026-11-06,Northstar,NEFT CR-PATIL AND SONS-INV1012,73500.00,INV-1012,73500.00,invoice ref in narration,0.99,matched,
+NSB-007,2026-11-11,Northstar,NEFT CR-SAI KRUPA ENTERPRISES,60480.00,INV-1015,60480.00,exact amount + customer named,0.92,matched,
+NSB-008,2026-11-12,Northstar,RTGS CR-KONKAN DISTRIBUTORS-SEP NOV BILLS,140000.00,INV-1007,67200.00,lump sum covering several invoices,0.90,matched,
+NSB-008,2026-11-12,Northstar,RTGS CR-KONKAN DISTRIBUTORS-SEP NOV BILLS,140000.00,INV-1008,50400.00,lump sum covering several invoices,0.90,matched,
+NSB-008,2026-11-12,Northstar,RTGS CR-KONKAN DISTRIBUTORS-SEP NOV BILLS,140000.00,INV-1033,22400.00,lump sum covering several invoices,0.90,matched,
+NSB-009,2026-11-13,Northstar,RTGS CR-DECCAN RETAIL CHAIN LTD-INV1014 TDS194Q,262250.00,INV-1014,262250.00,invoice ref in narration,0.99,matched,
+NSB-010,2026-11-16,Northstar,NEFT CR-KAVERI HOLDINGS LLP-KM INV 1017,99750.00,INV-1017,99750.00,invoice ref in narration,0.99,matched,
+NSB-011,2026-11-18,Northstar,NEFT CR-GANESH WHOLESALE-INV1020,100800.00,INV-1020,100800.00,invoice ref in narration,0.99,matched,
+NSB-012,2026-11-19,Northstar,UPI/CR/633201987/RAMESH K/payment,14750.00,INV-1023,14750.00,part payment,0.80,matched,
+NSB-014,2026-11-21,Northstar,NEFT CR-GODAVARI AGENCIES-INV1038,43218.00,INV-1038,43218.00,invoice ref in narration,0.99,matched,
+NSB-015,2026-11-23,Northstar,NEFT CR-RAJHANS DISTRIBUTORS,27300.00,INV-1036,27300.00,exact amount + customer named,0.92,matched,
+NSB-016,2026-11-25,Northstar,IMPS CR-SAI KRUPA ENT-INV1043,36750.00,INV-1034,36750.00,exact amount + customer named,0.92,matched,
+NSB-017,2026-11-26,Northstar,RTGS CR-METRO FRESHMART RETAIL-INV0995 LESS SHORT SUPPLY GRN4471,420000.00,INV-0995,420000.00,invoice ref in narration,0.99,matched,
+CSB-001,2026-11-04,Coastal,NEFT VIDARBHA TRADING CO NGP87,46200.00,NGP-0087,46200.00,exact amount + customer named,0.92,matched,
+CSB-002,2026-11-12,Coastal,NEFT RAJHANS DISTRIBUTORS INV 1021,42000.00,INV-1021,42000.00,invoice ref in narration,0.99,matched,
+CSB-003,2026-11-17,Coastal,NEFT GANESH WHOLESALE NGP-0089,55020.00,NGP-0089,55020.00,invoice ref in narration,0.99,matched,
+CSB-004,2026-11-24,Coastal,NEFT PATIL AND SONS NGP-91,31360.00,NGP-0091,31360.00,exact amount + customer named,0.92,matched,
+CSB-006,2026-11-30,Coastal,NEFT DECCAN RETAIL CHAIN LTD INV 1032,188820.00,INV-1032,188820.00,invoice ref in narration,0.99,matched,
+NSB-019,2026-11-28,Northstar,NEFT CR-VIDARBHA TRADING CO-INV0988 REPAY CHQ 004512,39900.00,INV-0988,39900.00,invoice ref in narration,0.99,matched,
+NSB-020,2026-11-30,Northstar,NEFT CR-OM SAI SUPERMARKETS-BAL INV1023 R KULKARNI,11500.00,INV-1023,11500.00,invoice ref in narration,0.99,matched,
+NSB-013,2026-11-20,Northstar,NEFT CR-PATIL AND SONS-INV1012,73500.00,,0.00,duplicate payment,0.99,credit,INV-1012 already settled — duplicate payment
+NSB-D000,2026-11-01,Northstar,NEFT DR-SHARMA PACKAGING-BILL 7781,-145600.00,,0.00,not a customer collection,0.00,ignored,payment out — belongs to the payables run
+NSB-D003,2026-11-04,Northstar,ACH DR-ELECTRICITY MSEDCL,-38210.00,,0.00,not a customer collection,0.00,ignored,payment out — belongs to the payables run
+NSB-D007,2026-11-07,Northstar,SALARY NOV ADVANCE BATCH,-410000.00,,0.00,not a customer collection,0.00,ignored,payment out — belongs to the payables run
+NSB-D008,2026-11-09,Northstar,CHQ RTN-004512-FUNDS INSUFFICIENT,-39900.00,,0.00,not a customer collection,0.00,ignored,"cheque returned — reverses NSB-005 on INV-0988, put back as unpaid"
+NSB-006,2026-11-10,Northstar,INT CR-QTRLY INTEREST ON SWEEP FD,18432.00,,0.00,not a customer collection,0.00,ignored,bank interest
+NSB-D014,2026-11-15,Northstar,RTGS DR-NASHIK SPICE MILLS-PO 3312,-286000.00,,0.00,not a customer collection,0.00,ignored,payment out — belongs to the payables run
+NSB-D019,2026-11-20,Northstar,GST PAYMENT CHALLAN,-92400.00,,0.00,not a customer collection,0.00,ignored,payment out — belongs to the payables run
+NSB-D023,2026-11-25,Northstar,RENT WAREHOUSE NOV,-120000.00,,0.00,not a customer collection,0.00,ignored,payment out — belongs to the payables run
+NSB-018,2026-11-27,Northstar,NEFT CR-PAO CBIC GST REFUND,23640.00,,0.00,not a customer collection,0.00,ignored,"GST refund from CBIC, not customer money"
+CSB-005,2026-11-28,Coastal,NEFT TRF FROM NORTHSTAR A/C SWEEP,200000.00,,0.00,not a customer collection,0.00,ignored,internal transfer between own accounts
+NSB-D028,2026-11-28,Northstar,NEFT DR-TRF TO COASTAL A/C 004400771122 SWEEP,-200000.00,,0.00,not a customer collection,0.00,ignored,internal transfer between own accounts
+NSB-D029,2026-11-28,Northstar,RTGS DR-KISAN AGRO OILS-KAO541,-190000.00,,0.00,not a customer collection,0.00,ignored,payment out — belongs to the payables run
