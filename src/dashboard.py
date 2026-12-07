@@ -6,7 +6,18 @@ from datetime import date
 
 
 def m(x: float) -> str:
-    return f"₹{x:,.0f}"
+    """Indian grouping: 12,52,860 not 1,252,860. Meera reads in lakh, and a rupee
+    figure grouped the Western way is a small but constant distraction for her."""
+    neg = x < 0
+    whole = f"{abs(x):.0f}"
+    if len(whole) > 3:
+        head, tail = whole[:-3], whole[-3:]
+        parts = []
+        while len(head) > 2:
+            parts.insert(0, head[-2:]); head = head[:-2]
+        if head: parts.insert(0, head)
+        whole = ",".join(parts) + "," + tail
+    return ("-" if neg else "") + "₹" + whole
 
 
 CSS = """
