@@ -2,8 +2,12 @@
 
 Meera Iyer's November close, run on her real files.
 
-**Live page:** open `out/dashboard.html` in a browser — one self-contained file, no server,
-no external assets. It is a report and cannot move money, post a voucher or write to Tally.
+**Live page:** https://hemakrishna7406.github.io/saffron-valley-cashflow/
+
+One self-contained file, no server, no external assets. It is a report and cannot move
+money, post a voucher or write to Tally.
+
+**Walkthrough (10 min, with voice):** https://www.loom.com/share/276346ccec4849ba948e5c7b3e0b1a3d
 
 ```
 pip install -r requirements.txt     # nothing outside the standard library is needed
